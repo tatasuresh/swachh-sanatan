@@ -90,7 +90,6 @@ export default function Photo() {
             {Icon.camera(16)} {t('retake')}
           </button>
         )}
-        {config && !config.features.openai && <p className="muted small center">{config.providers.vision}</p>}
       </main>
       <ReportDock
         hintKey={d?.step === 'enhance' ? 'a.chooseDesc' : 'a.askPhoto'}

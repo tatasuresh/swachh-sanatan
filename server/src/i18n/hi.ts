@@ -45,7 +45,7 @@ export const hi: Partial<Bundle> = {
   submittedTitle: 'शिकायत दर्ज हो गई',
   yourNumber: 'आपकी शिकायत संख्या',
   track: 'शिकायत की स्थिति देखें',
-  movePin: 'पिन हटाएँ',
+  movePin: 'पिन खिसकाएँ',
   dragPin: 'पिन को सही जगह पर खींचें',
   confirmLocation: 'यही जगह पक्की करें',
   useThisLocation: 'हाँ, यहीं है',

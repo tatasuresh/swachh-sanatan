@@ -1,7 +1,38 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MapContainer, TileLayer, Marker, useMap, CircleMarker, Tooltip } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+
+/**
+ * OpenStreetMap tiles (the page sends a Referer, as OSM's tile policy requires).
+ * If OSM refuses tiles, switch to Esri's keyless World Street Map so the map never shows a block notice.
+ */
+const PROVIDERS = [
+  { url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', attr: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors', max: 19 },
+  { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', attr: 'Tiles &copy; Esri &mdash; Sources: Esri, HERE, Garmin, OpenStreetMap contributors', max: 19 },
+];
+let providerIndex = 0;
+function Tiles() {
+  const [i, setI] = useState(providerIndex);
+  const errors = useRef(0);
+  const p = PROVIDERS[i];
+  return (
+    <TileLayer
+      key={p.url}
+      url={p.url}
+      attribution={p.attr}
+      maxZoom={p.max}
+      eventHandlers={{
+        tileerror: () => {
+          if (++errors.current >= 3 && i < PROVIDERS.length - 1) {
+            providerIndex = i + 1;
+            setI(i + 1);
+          }
+        },
+      }}
+    />
+  );
+}
 
 const pinIcon = L.divIcon({
   className: 'map-pin',
@@ -21,7 +52,7 @@ function Recenter({ lat, lng, zoom }: { lat: number; lng: number; zoom?: number 
 export function PinMap({ lat, lng, draggable, onMove, height = 150 }: { lat: number; lng: number; draggable?: boolean; onMove?: (lat: number, lng: number) => void; height?: number }) {
   return (
     <MapContainer center={[lat, lng]} zoom={17} style={{ height, width: '100%' }} zoomControl={false} attributionControl={true} scrollWheelZoom={false}>
-      <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution="© OpenStreetMap" />
+      <Tiles />
       <Marker
         position={[lat, lng]}
         icon={pinIcon}
@@ -45,7 +76,7 @@ export function HotspotMap({ spots, selected, onSelect, height = 520 }: { spots:
   const color = (lv: string) => (lv === 'Critical' ? '#9A3412' : lv === 'High' ? '#EA580C' : '#FDBA74');
   return (
     <MapContainer center={center as [number, number]} zoom={15} style={{ height, width: '100%', borderRadius: 18 }}>
-      <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution="© OpenStreetMap" />
+      <Tiles />
       {spots.map((s) => (
         <CircleMarker
           key={s.key}

@@ -14,7 +14,8 @@ import { HttpError } from './routes/util.js';
 
 const app = express();
 app.set('trust proxy', 1);
-app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false }));
+// Map tile providers require a Referer, so do not use helmet’s default no-referrer policy.
+app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false, referrerPolicy: { policy: 'strict-origin-when-cross-origin' } }));
 app.use(compression());
 app.use(express.json({ limit: '25mb' }));
 

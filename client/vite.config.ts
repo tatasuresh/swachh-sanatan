@@ -32,7 +32,7 @@ export default defineConfig({
         runtimeCaching: [
           { urlPattern: /\/api\/i18n\//, handler: 'StaleWhileRevalidate', options: { cacheName: 'i18n' } },
           { urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\//, handler: 'CacheFirst', options: { cacheName: 'fonts', expiration: { maxEntries: 40 } } },
-          { urlPattern: /^https:\/\/[abc]\.tile\.openstreetmap\.org\//, handler: 'CacheFirst', options: { cacheName: 'tiles', expiration: { maxEntries: 300, maxAgeSeconds: 7 * 86400 } } },
+          { urlPattern: /^https:\/\/(tile\.openstreetmap\.org|server\.arcgisonline\.com)\//, handler: 'CacheFirst', options: { cacheName: 'tiles', expiration: { maxEntries: 300, maxAgeSeconds: 7 * 86400 } } },
         ],
       },
     }),

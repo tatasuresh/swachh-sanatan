@@ -49,7 +49,7 @@ export default function Home() {
         </Link>
         <span className="muted center small">{t('orSay')}</span>
         <span className="muted center tiny">
-          {config ? t('sttBy', { provider: config.providers.stt }) : ''} · <Link to="/admin">{t('admin') || 'Municipal console'}</Link>
+          <Link to="/admin">{t('admin') || 'Municipal console'}</Link>
         </span>
       </section>
     </div>

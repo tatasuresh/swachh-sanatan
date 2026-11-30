@@ -135,7 +135,6 @@ export function Bubble({ m, onReplay }: { m: Msg; onReplay?: () => void }) {
     return (
       <div className="bubble-row user">
         <div className="bubble user">{m.text}</div>
-        {m.provider && <span className="bubble-meta">{m.provider === 'typed' ? '⌨' : m.provider}</span>}
       </div>
     );
   return (
@@ -213,9 +212,6 @@ export function LanguageSheet({ onClose }: { onClose: () => void }) {
           <span className="muted">{subtitles ? '' : ''}</span>
         </label>
         {lang.capability.notes.length > 0 && <p className="muted small">{lang.capability.notes.join(' ')}</p>}
-        <p className="muted small">
-          {config?.providers && `Speech: ${lang.capability.stt} · Voice: ${lang.capability.tts}`}
-        </p>
       </div>
     </div>
   );

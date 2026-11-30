@@ -77,7 +77,6 @@ export function VoiceDock(props: {
           </button>
         </div>
       )}
-      {config && <span className="provider-note">{t('sttBy', { provider: config.providers.stt })}</span>}
     </footer>
   );
 }
