@@ -1,0 +1,37 @@
+# One command: docker compose up --build   ->  http://localhost:3000
+# Works with no .env file and no API keys (demo mode). Add keys in .env to enable Wispr Flow + OpenAI.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: swachh
+      POSTGRES_PASSWORD: swachh
+      POSTGRES_DB: swachh
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U swachh -d swachh"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      DATABASE_URL: postgres://swachh:swachh@db:5432/swachh
+      WISPR_API_KEY: ${WISPR_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+      OPENAI_TTS_MODEL: ${OPENAI_TTS_MODEL:-gpt-4o-mini-tts}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+      SEED_SAMPLE_DATA: ${SEED_SAMPLE_DATA:-true}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
