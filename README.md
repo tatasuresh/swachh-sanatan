@@ -61,7 +61,7 @@ All API keys stay on the server. UI text is hand-written for English, Hindi, Tam
 | Service | Used for | If unavailable |
 | --- | --- | --- |
 | Wispr Flow API | Primary speech-to-text | OpenAI transcription, then browser speech recognition (demo mode), then typing |
-| OpenAI (gpt-4.1-mini by default) | Understanding, vision, translation, summaries | Keyword understanding in 10+ languages, photo stored without analysis, clearly labelled |
+| OpenAI (gpt-5.4-mini by default) | Understanding, vision, translation, summaries | Keyword understanding in 10+ languages, photo stored without analysis, clearly labelled |
 | OpenAI TTS | Spoken replies | Browser voices; text always shown |
 | OpenStreetMap (tiles + Nominatim) | Maps, landmark search | GPS coordinates and map pin still work |
 

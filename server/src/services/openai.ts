@@ -43,7 +43,9 @@ export async function chatJson<T>(opts: {
     response_format: { type: 'json_schema', json_schema: { name: opts.schemaName, strict: true, schema: opts.schema } },
     max_completion_tokens: opts.maxTokens ?? 1200,
   };
-  if (/^(gpt-5|o\d)/.test(model)) body.reasoning_effort = 'minimal';
+  // Keep replies fast: original gpt-5 / o-series accept "minimal", gpt-5.1 and later accept "none".
+  if (/^gpt-5\.\d/.test(model)) body.reasoning_effort = 'none';
+  else if (/^(gpt-5|o\d)/.test(model)) body.reasoning_effort = 'minimal';
   const res = await call('/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

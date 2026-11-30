@@ -167,17 +167,19 @@ export async function askAboutComplaints(opts: { deviceId: string; text: string;
         },
         system:
           'You answer citizens about their cleanliness complaints in Swachh Sanatan. Pick the complaint they mean (by number, place or problem; default the most recent open one). ' +
-          'clean_yes/clean_no = they are confirming whether a RESOLVED complaint area was actually cleaned. eta = they ask when it will be done (use sla_due_at; never promise). ' +
-          'Answer in one or two short sentences, warm and plain.',
+          'clean_yes/clean_no = they are confirming whether a RESOLVED complaint area was actually cleaned. eta = they ask when it will be done. ' +
+          'For a status question say the complaint number, its current status and which team has it (if any). Mention the target time from sla_due_at ONLY if they ask when, and call it a target, never a promise. ' +
+          'Use status_in_citizen_language for the status word. Answer in one or two short, grammatical sentences, warm and plain, as a native speaker would say it.',
         user: JSON.stringify({
           focused_complaint: opts.trackingId ?? null,
           now: new Date().toISOString(),
-          complaints: list.slice(0, 10).map((c) => ({
+          complaints: (await Promise.all(list.slice(0, 10).map(async (c) => ({ c, label: (await statusLabel(lang, c.status)).text })))).map(({ c, label }) => ({
             id: c.tracking_id,
             problem: c.approved_description_en || c.approved_description,
             category: c.category,
             place: c.address,
             status: c.status,
+            status_in_citizen_language: label,
             team: c.team_name,
             sla_due_at: c.sla_due_at,
             reported: c.created_at,

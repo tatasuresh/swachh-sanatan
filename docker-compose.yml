@@ -24,7 +24,7 @@ services:
       DATABASE_URL: postgres://swachh:swachh@db:5432/swachh
       WISPR_API_KEY: ${WISPR_API_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-5.4-mini}
       OPENAI_TTS_MODEL: ${OPENAI_TTS_MODEL:-gpt-4o-mini-tts}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
       SEED_SAMPLE_DATA: ${SEED_SAMPLE_DATA:-true}

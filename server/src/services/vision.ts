@@ -35,7 +35,7 @@ const schema = {
     additions_en: { type: ['string', 'null'] },
     enhanced_description: {
       type: ['string', 'null'],
-      description: 'In the citizen language: the citizen description rewritten to also include the visible additions. Keep every fact the citizen said. Add only what is clearly visible. Null if additions is null.',
+      description: 'In the citizen language: ONE complaint description for the municipality, written in the third person (never "I can see"), merging the citizen description with the visible additions into 1-2 natural sentences. Keep every fact the citizen said. Add only what is clearly visible. Null if additions is null.',
     },
     enhanced_description_en: { type: ['string', 'null'] },
     regions: {
